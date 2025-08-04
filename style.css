@@ -49,23 +49,7 @@ button:hover{
 
 
 
-/* Lasersword */
-
-/* css box shadow smooth generator */
-  /* background: #ff0000;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 0, 0, 0.66) 0%,
-    rgba(250, 0, 0, 1) 40%,
-    rgba(255, 0, 0, 1) 60%,
-    rgba(255, 0, 0, 0.7) 100%
-  );
-
-
-  box-shadow: 0px 0px 3px rgba(246, 4, 4, 0.1),
-    0px 0px 11px rgba(246, 4, 4, 0.3), 0px 0px 25px rgba(246, 4, 4, 0.4),
-    0px 0px 44px rgba(246, 4, 4, 0.5), 0px 0px 69px rgba(246, 4, 4, 0.7),
-    0px 0px 100px rgba(246, 4, 4, 0.8); */
+ 
 
 .lasersword {
   width: 16px;
@@ -77,22 +61,106 @@ button:hover{
 }
 
 .lasersword_handle{
-  
+  z-index: 2;
 }
 
 .lasersword_laser {
-  height: 150px;
+  height: 0;
   position: absolute;
-  bottom: 64px;
+  bottom: 54px;
+  background-color: aqua;
+  width: 8px;
+  border-radius: 5px;
+  transition: all 800ms ease-in;
+
+  background: #00ffff;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 255, 157, 0.66) 0%,
+    rgb(0, 250, 217) 40%,
+    rgb(0, 250, 217) 60%,
+    rgba(0, 255, 157, 0.66) 100%);
+    
+  box-shadow: 0px 0px 3px rgb(183, 63, 212),
+    0px 0px 11px rgb(194, 246, 4), 0px 0px 25px rgba(45, 165, 149, 0.973),
+    0px 0px 44px rgb(216, 70, 90), 0px 0px 69px rgba(88, 211, 6, 0.884),
+    0px 0px 100px rgba(217, 16, 224, 0.945);
 }
 
 .active {
+  height: 150px;
+  transition: all 800ms ease-in;
 }
 
 .lasersword_wrapper {
 }
 
 .rotation {
+  animation: rotationSword 800ms ease-in-out forwards;
+            /* Name der Animation ist hier der Name des Keyframes */
+}
+
+@keyframes rotationSword {
+  from{
+    transform: rotate(0deg);
+  } 
+  to {
+    transform: rotate(360deg);
+  } 
+}
+
+.full_cuttingbox{
+  height: 100%;
+}
+
+.left_cuttingbox{
+  height: 100%;
+  visibility: hidden;
+  position: absolute;
+  left: 0;
+}
+
+.right_cuttingbox{
+  height: 100%;
+  visibility: hidden;
+  position: absolute;
+  right: 0;
+}
+
+.cutted > .full_cuttingbox{
+  visibility: hidden;
+  transition: 0s 600ms;
+}
+
+.cutted > .left_cuttingbox{
+animation: cuttedLeftBox 1500ms ease-in-out 600ms forwards;
+}
+
+@keyframes cuttedLeftBox {
+  from{
+    visibility: hidden;
+    
+  }
+  to{
+    visibility: visible;
+    transform: translateY(20vh) translateX(-50px) rotate(-15deg);
+  }
+  
+}
+
+.cutted > .right_cuttingbox{
+animation: cuttedRightBox 1500ms ease-in-out 600ms forwards;
+}
+
+@keyframes cuttedRightBox {
+  from{
+    
+  }
+  to{
+    visibility: visible;
+    transform: translateY(20vh) translateX(50px) rotate(15deg);
+  }
+  
 }
 
 
